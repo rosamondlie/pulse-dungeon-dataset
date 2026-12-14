@@ -14,6 +14,7 @@ strokehanddetection/
 ├── requirements.txt
 ├── collect_data.py          # Webcam-based custom dataset collection
 ├── train.py                 # Training pipeline (feature extraction + RF classifier)
+├── evaluate.py              # Detailed evaluation (confusion matrix, per-source results)
 ├── main.py                  # Real-time inference module (MediaPipe + UDP to Unity)
 ├── model_rehab.pkl          # Pre-trained Random Forest model
 ├── custom_dataset/
@@ -95,6 +96,8 @@ python train.py
 # Combines with custom_dataset/
 # Saves model_rehab.pkl
 ```
+
+To reproduce the detailed evaluation reported in the paper (confusion matrix, results for HaGRID and ball images separately, and misclassified images), run `python evaluate.py`. It rebuilds the same split, does not overwrite `model_rehab.pkl`, and writes its results to `eval_output/`.
 
 ### 4. Run real-time inference
 ```bash
